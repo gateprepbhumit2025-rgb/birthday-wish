@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Magic for Bestie 🌸</title>
+
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-pink: #fff5f7;
+            --rose: #fb7185;
+            --lavender: #a78bfa;
+            --gold: #fde68a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-pink);
+            overflow-x: hidden;
+            color: #4b5563;
+            cursor: none;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-handwriting { font-family: 'Dancing Script', cursive; }
+
+        section {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            padding: 2rem;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0; left: 0;
+        }
+
+        section.active { display: flex; }
+
+        /* Custom Cursor */
+        #magic-cursor {
+            width: 12px;
+            height: 12px;
+            background: var(--rose);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 15px var(--rose);
+        }
+
+        /* Glass Cards */
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Scrapbook Photo Styles */
+        .scrapbook-photo {
+            position: absolute;
+            width: 180px;
+            height: 220px;
+            object-fit: cover;
+            border: 8px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, z-index 0.3s ease;
+        }
+        .scrapbook-photo:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 100 !important;
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 6s linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="magic-cursor"></div>
+    <div id="particle-container"></div>
+
+    <!-- AUDIO -->
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PAGE 1: THE GIFT -->
+    <section id="page1" class="active">
+        <h1 class="text-6xl md:text-8xl font-serif text-purple-900 mb-8 text-center opacity-0 hero-title">
+            Happy Birthday, <br><span class="font-handwriting text-rose-500">Dhvani </span>! 🌸
+        </h1>
+        <div class="gift-box relative cursor-pointer opacity-0 scale-50" onclick="openGift()">
+            <div class="w-48 h-48 md:w-64 md:h-64 bg-rose-400 rounded-lg shadow-2xl flex items-center justify-center relative">
+                <div class="absolute w-full h-8 bg-gold top-1/2 -translate-y-1/2"></div>
+                <div class="absolute h-full w-8 bg-gold left-1/2 -translate-x-1/2"></div>
+                <span class="text-6xl animate-bounce z-10">🎁</span>
+            </div>
+            <p class="mt-8 font-serif italic text-purple-800 animate-pulse text-center">Click to See Gift...</p>
+        </div>
+    </section>
+
+    <!-- PAGE 2: THE SPOTLIGHT (1 Photo) -->
+    <section id="page2">
+        <div class="max-w-4xl grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <div class="absolute inset-0 bg-rose-200 blur-3xl opacity-30 rounded-full animate-pulse"></div>
+                <!-- PHOTO 1 -->
+                <img src="Dphotos/21.jpeg" class="rounded-[2rem] shadow-2xl border-8 border-white w-full h-[500px] object-cover relative z-10">
+            </div>
+            <div class="space-y-6">
+                <h2 class="font-serif text-5xl text-purple-900 italic">A Little Note About You ?</h2>
+                <p class="text-lg leading-relaxed text-gray-700">
+                    You’re one of those people whose messages or calls instantly bring a smile to my face and fill me with happiness and may not have the perfect words to describe our connection but but I feel a special kind of sukoon and relief whenever I talk to you 💕.
+                </p>
+                <button onclick="nextPage(3)" class="bg-rose-500 text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-rose-600 transition-all">
+                    Click see my Sukoon Things  ✨
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: THE WALL OF FAME (8 Photos Grid) -->
+    <section id="page3" class="p-4 overflow-y-auto">
+        <h2 class="font-serif text-4xl text-purple-900 mb-10 mt-10">Every Ayaan need a Alizeh Like You.. ✨</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl w-full">
+            <!-- PHOTOS 2-9: Replace with real URLs -->
+            <img src="Dphotos/24.jpeg" class="rounded-xl h-64 w-full object-cover shadow-lg hover:scale-105 transition-transform duration-500">
+            <img src="Dphotos/23.jpg" class="rounded-xl h-64 w-full object-cover shadow-lg hover:scale-105 transition-transform duration-500 md:mt-10">
+            <img src="Dphotos/25.jpeg" class="rounded-xl h-64 w-full object-cover shadow-lg hover:scale-105 transition-transform duration-500">
+            <img src="Dphotos/7.jpeg" class="rounded-xl h-64 w-full object-cover shadow-lg hover:scale-105 transition-transform duration-500 md:mt-10">
+            <img src="Dphotos/26.jpeg" class="rounded-xl h-64 w-full object-cover shadow-lg hover:scale-105 transition-transform duration-500">
+            <img src="Dphotos/10.jpeg" class="rounded-xl h-64 w-full object-cover shadow-lg hover:scale-105 transition-transform duration-500 md:mt-10">
+            <img src="Dphotos/12.jpeg" class="rounded-xl h-64 w-full object-cover shadow-lg hover:scale-105 transition-transform duration-500">
+            <img src="Dphotos/5.jpeg" class="rounded-xl h-64 w-full object-cover shadow-lg hover:scale-105 transition-transform duration-500 md:mt-10">
+        </div>
+        <button onclick="nextPage(4)" class="mt-12 bg-purple-900 text-white px-10 py-4 rounded-full font-bold mb-10">
+            Wait, there's more! 📸
+        </button>
+    </section>
+
+    <!-- PAGE 4: THE SCRAPBOOK (Remaining Photos - Dynamic Spread) -->
+    <section id="page4" class="relative overflow-hidden">
+        <h2 class="font-serif text-3xl text-purple-900 mb-4 z-10 bg-white/50 px-6 py-2 rounded-full">A beautiful Woman Warrior Pics </h2>
+        <div id="scrapbook-container" class="relative w-full h-[70vh] flex items-center justify-center">
+            <!-- PHOTOS 10-20 will be injected here by JS -->
+        </div>
+        <button onclick="nextPage(5)" class="z-20 bg-rose-500 text-white px-10 py-4 rounded-full font-bold shadow-2xl hover:scale-110 transition-transform">
+            Read My Last Message 💌
+        </button>
+    </section>
+
+    <!-- PAGE 5: FINAL LETTER -->
+    <section id="page5">
+        <div class="glass p-10 md:p-16 rounded-[3rem] max-w-2xl text-center relative shadow-2xl">
+            <h2 class="font-serif text-3xl text-purple-900 mb-8 italic">To My Best Friend, Dhvani</h2>
+            <div id="letter-text" class="text-left space-y-4 text-gray-700 leading-relaxed font-light">
+                <p class="letter-line opacity-0">Living alone in an unfamiliar place, handling people, managing everything on your own, and still working continuously toward your dreams—this truly shows how strong you are. I’ve learned so much from you, and I’m always proud of you ❤️</p>
+                <p class="letter-line opacity-0">Every photo here represents a moment where I felt lucky to know you. You are more than a friend; you're the person who makes life look like art.</p>
+                <p class="letter-line opacity-0">May this birthday be as vibrant, beautiful, and unforgettable as you are. I might not be able to give you an expensive gift right now, but I promise I’ll give you something special and unique—just like our friendship ❤️.Till then, please adjust with my love and wishes 😄</p>
+            </div>
+            <div id="final-closing" class="mt-12 opacity-0">
+                <p class="font-handwriting text-5xl text-rose-500 mb-4">Waiting For You! ♡</p>
+                <p class="font-serif text-xl italic">— Chiki</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- CONFIG ---
+        // ADD YOUR REMAINING 10-12 PHOTO URLS HERE
+        const scrapbookImages = [
+            "Dphotos/23.jpg",
+            "Dphotos/1.jpeg",
+            "Dphotos/5.jpeg",
+            "Dphotos/2.jpeg",
+            "Dphotos/3.jpeg",
+            "Dphotos/5.jpeg",
+            "Dphotos/6.jpeg",
+            "Dphotos/11.jpeg",
+            "Dphotos/13.jpeg",
+            "Dphotos/22.jpeg"
+        ];
+
+        // --- NAVIGATION ---
+        let currentPage = 1;
+        function nextPage(num) {
+            const current = document.getElementById(`page${currentPage}`);
+            const next = document.getElementById(`page${num}`);
+            
+            gsap.to(current, { opacity: 0, scale: 0.9, duration: 0.8, onComplete: () => {
+                current.classList.remove('active');
+                next.classList.add('active');
+                runEntranceAnimations(num);
+            }});
+            currentPage = num;
+        }
+
+        function runEntranceAnimations(num) {
+            gsap.fromTo(`#page${num}`, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1 });
+
+            if (num === 4) {
+                renderScrapbook();
+            }
+            if (num === 5) {
+                gsap.to(".letter-line", { opacity: 1, y: -10, stagger: 2, duration: 1, onComplete: () => {
+                    gsap.to("#final-closing", { opacity: 1, duration: 1 });
+                    triggerConfetti();
+                }});
+            }
+        }
+
+        // --- SCRAPBOOK LOGIC ---
+        function renderScrapbook() {
+            const container = document.getElementById('scrapbook-container');
+            container.innerHTML = ''; // Clear previous
+            
+            scrapbookImages.forEach((src, i) => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.className = 'scrapbook-photo';
+                
+                // Random position and rotation
+                const x = (Math.random() - 0.5) * 60; // Spread horizontally
+                const y = (Math.random() - 0.5) * 40; // Spread vertically
+                const rot = (Math.random() - 0.5) * 30; // Random tilt
+                
+                gsap.set(img, { xPercent: x, yPercent: y, rotation: rot, opacity: 0, scale: 0 });
+                container.appendChild(img);
+                
+                gsap.to(img, { 
+                    opacity: 1, 
+                    scale: 1, 
+                    delay: i * 0.2, 
+                    duration: 0.8, 
+                    ease: "back.out(1.7)" 
+                });
+            });
+        }
+
+        // --- GIFT OPENING ---
+        function openGift() {
+            document.getElementById('bg-music').play();
+            gsap.to(".gift-box", { scale: 2, opacity: 0, duration: 1 });
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            setTimeout(() => nextPage(2), 1000);
+        }
+
+        // --- CURSOR & PARTICLES ---
+        const cursor = document.getElementById('magic-cursor');
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+        });
+
+        function createParticle() {
+            const container = document.getElementById('particle-container');
+            const emojis = ['🌸', '💖', '✨', '🎈'];
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 6000);
+        }
+        setInterval(createParticle, 400);
+
+        function triggerConfetti() {
+            const duration = 15 * 1000;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#fb7185', '#fde68a'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#fb7185', '#fde68a'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        // Init
+        window.onload = () => {
+            gsap.to(".hero-title", { opacity: 1, y: 0, duration: 1.5 });
+            gsap.to(".gift-box", { opacity: 1, scale: 1, duration: 1, delay: 0.5 });
+        }
+    </script>
+</body>
+</html>
